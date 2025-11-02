@@ -8,6 +8,7 @@ Prefixed Flutter widgets (`PW*`) and a shared Material 3 theme you can reuse acr
 - Public exports via `lib/push_widgets.dart`
 - Example app under `/example` showing usage and self-testing
 - Clear code comments and structure for maintainability
+ - New widgets: `PWRow`, `PWColumn`, `showPWSnackBar`, `showPWBottomSheet`
 
 ## Folder Structure
 ```
@@ -54,7 +55,7 @@ push_widgets/
 Add to your app's `pubspec.yaml` after published:
 ```yaml
 dependencies:
-  push_widgets: ^0.1.0
+  push_widgets: ^0.1.2
 ```
 Import in code:
 ```dart
@@ -82,6 +83,31 @@ PWButton(onPressed: () {}, child: const Text('Click Me'));
 ```dart
 Scaffold(appBar: const PWAppBar(title: 'push_widgets'));
 ```
+ - Row with spacing:
+ ```dart
+ const PWRow(gap: 8, children: [PWText('A'), PWText('B'), PWText('C')]);
+ ```
+ - Column with spacing:
+ ```dart
+ const PWColumn(gap: 12, children: [PWText('1'), PWText('2'), PWText('3')]);
+ ```
+ - SnackBar helper:
+ ```dart
+ showPWSnackBar(context, 'Saved!', action: SnackBarAction(label: 'Undo', onPressed: () {}));
+ ```
+ - Bottom sheet helper:
+ ```dart
+ showPWBottomSheet(
+   context,
+   child: Padding(
+     padding: const EdgeInsets.all(16),
+     child: Column(
+       mainAxisSize: MainAxisSize.min,
+       children: const [PWText('Sheet title'), PWSpacer.h(8), PWText('Sheet body')],
+     ),
+   ),
+ );
+ ```
 
 ## Example App (self-test)
 Run the local example that depends on `../`:
@@ -126,3 +152,8 @@ Use the "Toggle Theme" button to switch between light/dark.
 
 ## License
 MIT License (see `LICENSE`).
+ 
+ ## What’s New
+ - 0.1.2: Add `PWRow`, `PWColumn`, `showPWSnackBar`, `showPWBottomSheet` and update example.
+ - 0.1.1: Analyzer cleanup and docs fixes.
+ - 0.1.0: Initial release.

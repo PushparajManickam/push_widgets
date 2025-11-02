@@ -1,3 +1,11 @@
+## 0.1.2
+
+- Add `PWRow` and `PWColumn` (layout wrappers with `gap` spacing)
+- Add `showPWSnackBar` helper for Material SnackBar
+- Add `showPWBottomSheet` helper for modal bottom sheet (M3 styling)
+- Update README with usage examples and version
+- Update example app to showcase new widgets
+
 ## 0.1.1
 
 - Fix: remove unnecessary `library` directive in `lib/push_widgets.dart`

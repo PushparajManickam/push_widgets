@@ -22,3 +22,9 @@ export 'src/material/index.dart';
 export 'src/advanced/index.dart';
 export 'src/utils/index.dart';
 export 'src/utils/pw_spacers.dart';
+
+// New widgets
+export 'src/layout/pw_row.dart';
+export 'src/layout/pw_column.dart';
+export 'src/material/pw_snack_bar.dart';
+export 'src/dialog/pw_bottom_sheet.dart';
