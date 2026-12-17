@@ -55,7 +55,7 @@ push_widgets/
 Add to your app's `pubspec.yaml` after published:
 ```yaml
 dependencies:
-  push_widgets: ^0.1.2
+  push_widgets: ^0.1.3
 ```
 Import in code:
 ```dart
@@ -103,7 +103,7 @@ Scaffold(appBar: const PWAppBar(title: 'push_widgets'));
      padding: const EdgeInsets.all(16),
      child: Column(
        mainAxisSize: MainAxisSize.min,
-       children: const [PWText('Sheet title'), PWSpacer.h(8), PWText('Sheet body')],
+       children: [const PWText('Sheet title'), PWSpacer.h(8), const PWText('Sheet body')],
      ),
    ),
  );
@@ -154,6 +154,7 @@ Use the "Toggle Theme" button to switch between light/dark.
 MIT License (see `LICENSE`).
  
  ## What’s New
+ - 0.1.3: Fix example app crash, `PWRow`/`PWColumn` baseline alignment, and `PWAppBar` ignoring the theme.
  - 0.1.2: Add `PWRow`, `PWColumn`, `showPWSnackBar`, `showPWBottomSheet` and update example.
  - 0.1.1: Analyzer cleanup and docs fixes.
  - 0.1.0: Initial release.

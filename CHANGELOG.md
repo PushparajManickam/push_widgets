@@ -1,3 +1,12 @@
+## 0.1.3
+
+- Fix: example app's SnackBar and Bottom Sheet buttons crashed (their `context` had no ScaffoldMessenger or Navigator)
+- Fix: `PWRow`/`PWColumn` with `CrossAxisAlignment.baseline` always threw; add `textBaseline`, `textDirection`, `verticalDirection`
+- Fix: `PWAppBar.centerTitle` now defaults to null and follows `AppBarTheme` (previously always `false`, overriding `PWTheme`). Titles are now centred under `PWTheme`
+- Add `PWAppBar.toolbarHeight`, also used for `preferredSize`
+- `PWRow`/`PWColumn` now use the built-in `spacing` of `Row`/`Column`
+- Docs: fix README bottom-sheet snippet that did not compile; real repository URLs in pubspec
+
 ## 0.1.2
 
 - Add `PWRow` and `PWColumn` (layout wrappers with `gap` spacing)
