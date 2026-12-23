@@ -1,31 +1,40 @@
 name: push_widgets
-description: "Prefixed widgets (PW*) and Material 3 theme for Flutter apps."
-version: 0.1.1
-homepage: https://github.com/yourname/push_widgets
-repository: https://github.com/yourname/push_widgets
-issue_tracker: https://github.com/yourname/push_widgets/issues
-documentation: https://github.com/yourname/push_widgets#readme
+description: >-
+  80+ production-ready Material 3 widgets for Flutter: buttons, forms, dialogs,
+  skeletons, responsive layouts, motion, pagination, dashboards and fintech UI.
+version: 0.2.0
+homepage: https://github.com/PushparajManickam/push_widgets
+repository: https://github.com/PushparajManickam/push_widgets
+issue_tracker: https://github.com/PushparajManickam/push_widgets/issues
+documentation: https://github.com/PushparajManickam/push_widgets#readme
 topics:
   - widgets
   - ui
   - material3
   - theming
-  - cupertino
+  - components
+
+screenshots:
+  - description: Button variants, loading and async buttons
+    path: doc/screenshots/buttons.png
+  - description: Validated form fields, search and OTP input
+    path: doc/screenshots/forms.png
+  - description: Snack bars, dialogs, skeletons and async states
+    path: doc/screenshots/feedback.png
+  - description: Dashboard cards, avatars, chips and key-value rows
+    path: doc/screenshots/content.png
+  - description: Balance card and transactions in dark mode
+    path: doc/screenshots/payments_dark.png
 
 environment:
-  sdk: ^3.9.2
-  flutter: ">=3.10.0"
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  # Optional: cupertino icons if examples or widgets use them
-  cupertino_icons: ^1.0.8
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-
-flutter:
-  # Assets/fonts can be added later as needed.
+  flutter_lints: ^6.0.0
