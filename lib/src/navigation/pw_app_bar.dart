@@ -1,4 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// PWAppBar: A simple AppBar wrapper with common options.
 ///
@@ -33,6 +35,27 @@ class PWAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// the theme.
   final double? toolbarHeight;
 
+  /// Custom title widget; set by [PWAppBar.custom].
+  final Widget? titleWidget;
+
+  /// Colour of the title and icons. Null follows the theme.
+  final Color? foregroundColor;
+
+  /// Elevation when content scrolls under the bar. Null follows the theme.
+  final double? scrolledUnderElevation;
+
+  /// Whether to add a back button automatically when [leading] is null.
+  final bool automaticallyImplyLeading;
+
+  /// Space around the title. Null follows the theme.
+  final double? titleSpacing;
+
+  /// Widget behind the toolbar, such as a gradient.
+  final Widget? flexibleSpace;
+
+  /// Status bar style. Null follows the theme.
+  final SystemUiOverlayStyle? systemOverlayStyle;
+
   /// Creates an app bar with a text [title].
   const PWAppBar({
     super.key,
@@ -44,7 +67,38 @@ class PWAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.elevation,
     this.toolbarHeight,
-  });
+    this.foregroundColor,
+    this.scrolledUnderElevation,
+    this.automaticallyImplyLeading = true,
+    this.titleSpacing,
+    this.flexibleSpace,
+    this.systemOverlayStyle,
+  }) : titleWidget = null;
+
+  /// Creates an app bar with any widget as its title, such as a logo or a
+  /// search field.
+  ///
+  /// ```dart
+  /// PWAppBar.custom(title: Image.asset('assets/logo.png', height: 28));
+  /// ```
+  const PWAppBar.custom({
+    super.key,
+    required Widget title,
+    this.actions,
+    this.centerTitle,
+    this.leading,
+    this.bottom,
+    this.backgroundColor,
+    this.elevation,
+    this.toolbarHeight,
+    this.foregroundColor,
+    this.scrolledUnderElevation,
+    this.automaticallyImplyLeading = true,
+    this.titleSpacing,
+    this.flexibleSpace,
+    this.systemOverlayStyle,
+  }) : title = '',
+       titleWidget = title;
 
   @override
   Size get preferredSize => Size.fromHeight(
@@ -54,7 +108,7 @@ class PWAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title),
+      title: titleWidget ?? Text(title),
       actions: actions,
       centerTitle: centerTitle,
       leading: leading,
@@ -62,6 +116,12 @@ class PWAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: backgroundColor,
       elevation: elevation,
       toolbarHeight: toolbarHeight,
+      foregroundColor: foregroundColor,
+      scrolledUnderElevation: scrolledUnderElevation,
+      automaticallyImplyLeading: automaticallyImplyLeading,
+      titleSpacing: titleSpacing,
+      flexibleSpace: flexibleSpace,
+      systemOverlayStyle: systemOverlayStyle,
     );
   }
 }
